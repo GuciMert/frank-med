@@ -1,0 +1,40 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "db:generate": "drizzle-kit generate:sqlite",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:studio": "drizzle-kit studio",
+    "db:seed": "tsx src/db/seed.ts",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@frank-med/shared": "*",
+    "@fastify/cors": "^9.0.1",
+    "@fastify/jwt": "^8.0.0",
+    "@fastify/cookie": "^9.3.1",
+    "@libsql/client": "^0.4.3",
+    "fastify": "^4.26.0",
+    "drizzle-orm": "^0.29.3",
+    "bcryptjs": "^2.4.3",
+    "node-cron": "^3.0.3",
+    "date-fns": "^2.30.0",
+    "date-fns-tz": "^2.0.0",
+    "web-push": "^3.6.7",
+    "zod": "^3.22.4",
+    "nanoid": "^5.0.5"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20.11.5",
+    "@types/node-cron": "^3.0.11",
+    "@types/web-push": "^3.6.3",
+    "drizzle-kit": "^0.20.13",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": "5",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1769423474774,
+      "tag": "0000_ordinary_spitfire",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1769446866229,
+      "tag": "0001_omniscient_silver_surfer",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1792136569424,
+      "tag": "0002_tense_blackheart",
+      "breakpoints": true
+    }
+  ]
+}

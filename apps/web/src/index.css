@@ -1,0 +1,336 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables for theming */
+:root {
+  --font-size-base: 16px;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --button-min-height: 3rem;
+  --button-padding: 0.75rem 1.5rem;
+  --card-padding: 1rem;
+  --spacing-base: 1rem;
+}
+
+/* Senior Mode - Larger everything */
+.senior-mode {
+  --font-size-base: 20px;
+  --font-size-lg: 1.375rem;
+  --font-size-xl: 1.625rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 2.5rem;
+  --button-min-height: 4rem;
+  --button-padding: 1.25rem 2rem;
+  --card-padding: 1.5rem;
+  --spacing-base: 1.5rem;
+}
+
+/* High Contrast Mode: these rules actually change the page (the old variables were never used) */
+.high-contrast body {
+  background: #ffffff;
+}
+
+.high-contrast [class*="text-gray-4"],
+.high-contrast [class*="text-gray-5"],
+.high-contrast [class*="text-gray-6"],
+.high-contrast [class*="text-gray-7"] {
+  color: #111827 !important;
+}
+
+.high-contrast .card,
+.high-contrast .input,
+.high-contrast .modal-content {
+  border: 2px solid #111827 !important;
+}
+
+.high-contrast .btn-secondary {
+  @apply bg-white text-gray-900 border-2 border-gray-900;
+}
+
+.high-contrast .badge {
+  border: 1px solid currentColor;
+}
+
+.high-contrast nav[aria-label="Main"] {
+  border-top: 2px solid #111827;
+}
+
+/* Base styles */
+html {
+  font-size: var(--font-size-base);
+}
+
+body {
+  @apply bg-gray-50 text-gray-900 antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Senior mode body adjustments */
+.senior-mode body,
+.senior-mode {
+  @apply text-gray-900;
+  line-height: 1.6;
+}
+
+.senior-mode .text-sm {
+  font-size: 1rem;
+}
+
+.senior-mode .text-xs {
+  font-size: 0.9rem;
+}
+
+/* Large touch targets */
+.btn {
+  min-height: var(--button-min-height);
+  padding: var(--button-padding);
+  @apply rounded-xl font-semibold text-lg transition-all;
+  @apply active:scale-95 focus:outline-none focus:ring-4;
+}
+
+.senior-mode .btn {
+  @apply text-xl font-bold;
+  min-height: 4rem;
+}
+
+.btn-primary {
+  @apply bg-primary-600 text-white hover:bg-primary-700;
+  @apply focus:ring-primary-300;
+}
+
+/* White text on the 500 shades was ~2.3:1 contrast, hard to read for
+   older eyes. The 700 shades are about 5:1. */
+.btn-success {
+  @apply bg-success-700 text-white hover:bg-success-800;
+  @apply focus:ring-green-300;
+}
+
+.btn-warning {
+  @apply bg-warning-700 text-white hover:bg-warning-800;
+  @apply focus:ring-yellow-300;
+}
+
+.btn-danger {
+  @apply bg-danger-700 text-white hover:bg-danger-800;
+  @apply focus:ring-red-300;
+}
+
+.btn-secondary {
+  @apply bg-gray-200 text-gray-800 hover:bg-gray-300;
+  @apply focus:ring-gray-300;
+}
+
+.btn-lg {
+  @apply min-h-touch-lg text-xl py-4;
+}
+
+.senior-mode .btn-lg {
+  @apply text-2xl py-5;
+  min-height: 5rem;
+}
+
+/* Card styles */
+.card {
+  padding: var(--card-padding);
+  @apply bg-white rounded-2xl shadow-sm border border-gray-100;
+}
+
+.senior-mode .card {
+  @apply rounded-3xl shadow-md border-2 border-gray-200;
+  padding: 1.5rem;
+}
+
+/* Input styles */
+.input {
+  @apply w-full px-4 py-3 text-lg border-2 border-gray-200 rounded-xl;
+  @apply focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200;
+  @apply placeholder:text-gray-400;
+}
+
+.senior-mode .input {
+  @apply text-xl py-4 border-2;
+}
+
+.input-lg {
+  @apply text-xl py-4;
+}
+
+/* Status badge styles */
+.badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+}
+
+.senior-mode .badge {
+  @apply text-base px-4 py-2;
+}
+
+.badge-pending {
+  @apply bg-blue-100 text-blue-800;
+}
+
+.badge-completed {
+  @apply bg-green-100 text-green-800;
+}
+
+.badge-missed {
+  @apply bg-red-100 text-red-800;
+}
+
+.badge-snoozed {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+/* High contrast focus indicators */
+*:focus-visible {
+  @apply outline-none ring-4 ring-primary-400 ring-offset-2;
+}
+
+.high-contrast *:focus-visible {
+  @apply ring-black ring-offset-4;
+}
+
+/* Senior mode headings */
+.senior-mode h1 {
+  @apply text-3xl;
+}
+
+.senior-mode h2 {
+  @apply text-2xl;
+}
+
+.senior-mode h3 {
+  @apply text-xl;
+}
+
+.senior-mode p {
+  @apply text-lg;
+}
+
+/* Senior mode navigation - use direct selectors instead of Tailwind classes */
+.senior-mode nav span[class*="text-2xl"] {
+  font-size: 2rem !important;
+}
+
+.senior-mode nav span[class*="text-xs"] {
+  font-size: 1rem !important;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply animate-spin rounded-full border-4 border-gray-200 border-t-primary-600;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  @apply fixed inset-0 bg-black/50 z-40;
+}
+
+.modal-content {
+  @apply fixed inset-x-4 top-1/2 -translate-y-1/2 z-50 max-w-md mx-auto;
+  @apply bg-white rounded-3xl shadow-2xl p-6;
+  /* Tall modals (side effects form in senior mode) must still scroll on a phone */
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.senior-mode .modal-content {
+  @apply p-8 max-w-lg;
+}
+
+/* Safe area padding for PWA */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Toggle switch for senior mode */
+.toggle-switch {
+  @apply relative inline-flex h-8 w-14 items-center rounded-full transition-colors;
+  @apply focus:outline-none focus:ring-4 focus:ring-primary-300;
+}
+
+.toggle-switch[aria-checked="true"] {
+  @apply bg-primary-600;
+}
+
+.toggle-switch[aria-checked="false"] {
+  @apply bg-gray-300;
+}
+
+.toggle-switch-thumb {
+  @apply inline-block h-6 w-6 transform rounded-full bg-white transition-transform shadow-md;
+}
+
+.toggle-switch[aria-checked="true"] .toggle-switch-thumb {
+  @apply translate-x-7;
+}
+
+.toggle-switch[aria-checked="false"] .toggle-switch-thumb {
+  @apply translate-x-1;
+}
+
+.senior-mode .toggle-switch {
+  @apply h-10 w-20;
+}
+
+.senior-mode .toggle-switch-thumb {
+  @apply h-8 w-8;
+}
+
+.senior-mode .toggle-switch[aria-checked="true"] .toggle-switch-thumb {
+  @apply translate-x-11;
+}
+
+/* Adherence indicators */
+.adherence-good {
+  @apply text-green-600;
+}
+
+.adherence-warning {
+  @apply text-yellow-600;
+}
+
+.adherence-danger {
+  @apply text-red-600;
+}
+
+.senior-mode .adherence-good,
+.senior-mode .adherence-warning,
+.senior-mode .adherence-danger {
+  @apply font-bold;
+}
+
+/* Side effect chips */
+.side-effect-chip {
+  @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm cursor-pointer transition-all;
+  @apply border-2 border-gray-200 hover:border-gray-300;
+}
+
+.side-effect-chip.selected {
+  @apply bg-primary-100 border-primary-500 text-primary-700;
+}
+
+.senior-mode .side-effect-chip {
+  @apply text-base px-4 py-2;
+}

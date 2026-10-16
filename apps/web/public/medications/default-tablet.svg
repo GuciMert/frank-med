@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Blue capsule -->
+  <rect x="15" y="30" width="70" height="40" rx="20" ry="20" fill="#4A90D9" stroke="#2E5B8A" stroke-width="2"/>
+  <!-- Two-tone effect -->
+  <rect x="15" y="30" width="35" height="40" rx="20" ry="20" fill="#6BA5E7"/>
+  <rect x="50" y="30" width="35" height="40" rx="0" ry="0" fill="#4A90D9"/>
+  <rect x="65" y="30" width="20" height="40" rx="20" ry="20" fill="#4A90D9"/>
+  <!-- Shine -->
+  <ellipse cx="35" cy="42" rx="12" ry="5" fill="rgba(255,255,255,0.3)"/>
+</svg>

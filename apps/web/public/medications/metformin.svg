@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- White round tablet -->
+  <ellipse cx="50" cy="50" rx="40" ry="35" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="2"/>
+  <ellipse cx="50" cy="50" rx="35" ry="30" fill="#F5F5F5"/>
+  <!-- Score line -->
+  <line x1="10" y1="50" x2="90" y2="50" stroke="#D0D0D0" stroke-width="1"/>
+  <!-- Text -->
+  <text x="50" y="55" text-anchor="middle" font-size="12" fill="#666">500</text>
+</svg>
