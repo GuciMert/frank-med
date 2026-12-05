@@ -3,7 +3,9 @@
 This is the original plan. The code has drifted from it in a few places:
 the database is SQLite (through libsql), there's no password reset or SMS
 yet, email is only logged, and doses are generated every hour rather than
-once at 00:05. The README describes how things work today.
+once at 00:05. The look was redone in December 2026 (green instead of
+blue, line icons instead of emoji, a pill-box progress strip). The README
+describes how things work and look today.
 
 ## 1. Overview
 

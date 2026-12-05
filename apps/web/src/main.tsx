@@ -6,6 +6,7 @@ import App from './App';
 import './index.css';
 
 import { queryClient } from './lib/query-client';
+import '@fontsource-variable/atkinson-hyperlegible-next';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

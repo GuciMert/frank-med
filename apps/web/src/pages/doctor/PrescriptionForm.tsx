@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../lib/api';
+import { ArrowLeft } from 'lucide-react';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import { FREQUENCY_DISPLAY, MEDICATION_FORM_DISPLAY } from '@frank-med/shared';
 import { format } from 'date-fns';
@@ -191,12 +192,13 @@ export default function DoctorPrescriptionForm() {
     <div className="p-4 pb-24">
       <Link
         to={backLink}
-        className="text-primary-600 hover:text-primary-700 mb-4 inline-block"
+        className="inline-flex items-center gap-2 text-primary-700 hover:text-primary-800 mb-4 min-h-touch"
       >
-        ← Back
+        <ArrowLeft size={20} strokeWidth={1.75} aria-hidden="true" />
+        Back
       </Link>
 
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">
+      <h1 className="text-2xl font-semibold text-gray-900 mb-6">
         {isEditing ? 'Edit prescription' : 'New prescription'}
       </h1>
 
@@ -208,7 +210,7 @@ export default function DoctorPrescriptionForm() {
 
       {acknowledgedWarnings && (
         <div role="alert" className="bg-red-50 border border-red-200 px-4 py-4 rounded-xl mb-4">
-          <h2 className="font-bold text-red-800 mb-2">
+          <h2 className="font-semibold text-red-800 mb-2">
             {warnings!.forName} may interact with this patient's other medicines
           </h2>
           <ul className="space-y-3">
@@ -227,7 +229,7 @@ export default function DoctorPrescriptionForm() {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Medication */}
         <div className="card">
-          <h2 className="font-semibold text-gray-900 mb-4">Medication</h2>
+          <h2 className="font-semibold text-gray-900 mb-4">Medicine</h2>
 
           <div className="space-y-4">
             <div>
@@ -239,7 +241,7 @@ export default function DoctorPrescriptionForm() {
                 value={medicationName}
                 onChange={(e) => setMedicationName(e.target.value)}
                 className="input"
-                placeholder="e.g., Metformin"
+                placeholder="Metformin"
                 required
               />
             </div>
@@ -254,7 +256,7 @@ export default function DoctorPrescriptionForm() {
                   value={medicationStrength}
                   onChange={(e) => setMedicationStrength(e.target.value)}
                   className="input"
-                  placeholder="e.g., 500mg"
+                  placeholder="500mg"
                 />
               </div>
               <div>
@@ -289,7 +291,7 @@ export default function DoctorPrescriptionForm() {
                 value={dosage}
                 onChange={(e) => setDosage(e.target.value)}
                 className="input"
-                placeholder="e.g., 1 tablet"
+                placeholder="1 tablet"
                 required
               />
             </div>
@@ -311,14 +313,14 @@ export default function DoctorPrescriptionForm() {
 
             <div>
               <label className="block text-gray-700 font-medium mb-1">
-                Instructions for Patient
+                Instructions for the patient
               </label>
               <textarea
                 value={instructions}
                 onChange={(e) => setInstructions(e.target.value)}
                 className="input"
                 rows={2}
-                placeholder="e.g., Take with food"
+                placeholder="Take with food"
               />
             </div>
           </div>
@@ -326,7 +328,7 @@ export default function DoctorPrescriptionForm() {
 
         {/* Schedule Times */}
         <div className="card">
-          <h2 className="font-semibold text-gray-900 mb-4">Schedule Times</h2>
+          <h2 className="font-semibold text-gray-900 mb-4">Times of day</h2>
 
           <div className="space-y-3">
             {schedules.map((schedule, index) => (
@@ -356,19 +358,19 @@ export default function DoctorPrescriptionForm() {
             onClick={addSchedule}
             className="mt-3 text-primary-600 hover:text-primary-700 font-medium"
           >
-            + Add Time
+            + Add a time
           </button>
         </div>
 
         {/* Dates & Settings */}
         <div className="card">
-          <h2 className="font-semibold text-gray-900 mb-4">Duration & Settings</h2>
+          <h2 className="font-semibold text-gray-900 mb-4">Dates and timing</h2>
 
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-gray-700 font-medium mb-1">
-                  Start Date *
+                  Start date *
                 </label>
                 <input
                   type="date"
@@ -380,7 +382,7 @@ export default function DoctorPrescriptionForm() {
               </div>
               <div>
                 <label className="block text-gray-700 font-medium mb-1">
-                  End Date
+                  End date
                 </label>
                 <input
                   type="date"
@@ -404,8 +406,8 @@ export default function DoctorPrescriptionForm() {
                 min={5}
                 max={180}
               />
-              <p className="text-xs text-gray-500 mt-1">
-                Time before dose is marked as missed and caregiver is alerted
+              <p className="text-sm text-gray-600 mt-1">
+                After this, the dose is marked as missed and family is told
               </p>
             </div>
           </div>
@@ -419,7 +421,7 @@ export default function DoctorPrescriptionForm() {
             onChange={(e) => setClinicalNotes(e.target.value)}
             className="input"
             rows={3}
-            placeholder="Internal notes (not visible to patient)"
+            placeholder="Only you and other clinicians see this"
           />
         </div>
 

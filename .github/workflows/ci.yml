@@ -1,0 +1,24 @@
+# Runs on every push and pull request: installs from the lockfile,
+# type-checks both apps and makes sure the web app still builds.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build:web
+      - name: Database migrates and seeds from scratch
+        run: npm run db:migrate && npm run db:seed
+        env:
+          DATABASE_URL: file:./data/ci.db

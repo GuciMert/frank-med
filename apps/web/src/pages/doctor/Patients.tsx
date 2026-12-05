@@ -56,8 +56,8 @@ export default function DoctorPatients() {
 
   return (
     <div className="p-4">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Your patients</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <h1 className="text-2xl font-semibold text-gray-900">Your patients</h1>
         <Link to="/doctor/patients/new" className="btn btn-primary">
           + Add patient
         </Link>
@@ -65,23 +65,21 @@ export default function DoctorPatients() {
 
       {/* Summary Cards */}
       {summary && (
-        <div className="grid grid-cols-2 gap-3 mb-6">
-          <div className="card bg-red-50 border-red-200">
-            <div className="text-3xl font-bold text-red-600">{summary.atRisk}</div>
-            <div className="text-sm text-red-700">At Risk</div>
-          </div>
-          <div className="card bg-yellow-50 border-yellow-200">
-            <div className="text-3xl font-bold text-yellow-600">{summary.needsAttention}</div>
-            <div className="text-sm text-yellow-700">Needs Attention</div>
-          </div>
-          <div className="card bg-green-50 border-green-200">
-            <div className="text-3xl font-bold text-green-600">{summary.onTrack}</div>
-            <div className="text-sm text-green-700">On Track</div>
-          </div>
-          <div className="card bg-gray-50">
-            <div className="text-3xl font-bold text-gray-600">{summary.total}</div>
-            <div className="text-sm text-gray-700">Total Patients</div>
-          </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+          {[
+            { label: 'At risk', value: summary.atRisk, dot: 'bg-red-700' },
+            { label: 'Needs attention', value: summary.needsAttention, dot: 'bg-amber-600' },
+            { label: 'On track', value: summary.onTrack, dot: 'bg-primary-600' },
+            { label: 'All patients', value: summary.total, dot: '' },
+          ].map((stat) => (
+            <div key={stat.label} className="card">
+              <div className="text-3xl font-semibold text-gray-900">{stat.value}</div>
+              <div className="mt-1 flex items-center gap-2 text-gray-700">
+                {stat.dot && <span className={classNames('w-2.5 h-2.5 rounded-full', stat.dot)} aria-hidden="true" />}
+                {stat.label}
+              </div>
+            </div>
+          ))}
         </div>
       )}
 
@@ -90,7 +88,7 @@ export default function DoctorPatients() {
 
       {patients.length === 0 ? (
         <div className="card text-center py-8">
-          <p className="text-gray-500">No patients yet. Use "Add patient" to register the first one.</p>
+          <p className="text-gray-600">No patients yet. Use "Add patient" to register the first one.</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -98,19 +96,14 @@ export default function DoctorPatients() {
             <Link
               key={patient.id}
               to={`/doctor/patients/${patient.id}`}
-              className={classNames(
-                'card block hover:shadow-md transition-all',
-                patient.riskLevel === 'danger' ? 'border-l-4 border-l-red-500' :
-                patient.riskLevel === 'warning' ? 'border-l-4 border-l-yellow-500' :
-                'border-l-4 border-l-green-500'
-              )}
+              className="card block hover:border-gray-400 transition-colors"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-4">
                 <div className="flex-1">
                   <h3 className="text-lg font-semibold text-gray-900">
                     {patient.fullName}
                   </h3>
-                  <p className="text-gray-500 text-sm">{patient.email}</p>
+                  <p className="text-gray-600">{patient.email}</p>
                   <p className="text-sm text-gray-600 mt-1">
                     {patient.completedDoses}/{patient.totalDoses} doses this week
                   </p>
@@ -119,7 +112,6 @@ export default function DoctorPatients() {
                   score={patient.adherenceScore}
                   riskLevel={patient.riskLevel}
                   size="sm"
-                  showLabel={false}
                 />
               </div>
             </Link>

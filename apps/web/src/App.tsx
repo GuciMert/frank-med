@@ -64,7 +64,7 @@ function NoAccess() {
   return (
     <div className="min-h-screen flex items-center justify-center p-6">
       <div className="card max-w-md text-center">
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Your account isn't set up yet</h1>
+        <h1 className="text-2xl font-semibold text-gray-900 mb-2">Your account isn't set up yet</h1>
         <p className="text-gray-700 mb-6">
           You're signed in, but nobody has linked your account to a patient or a clinic yet.
           Please ask your doctor's office to finish setting it up.

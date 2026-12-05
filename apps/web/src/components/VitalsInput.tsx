@@ -5,12 +5,12 @@ import Modal from './Modal';
 import LoadingSpinner from './LoadingSpinner';
 
 const VITAL_TYPES = [
-  { id: 'blood_pressure', label: 'Blood Pressure', unit: 'mmHg', placeholder: '120/80' },
-  { id: 'heart_rate', label: 'Heart Rate', unit: 'bpm', placeholder: '72' },
+  { id: 'blood_pressure', label: 'Blood pressure', unit: 'mmHg', placeholder: '120/80' },
+  { id: 'heart_rate', label: 'Heart rate', unit: 'bpm', placeholder: '72' },
   { id: 'weight', label: 'Weight', unit: 'kg', placeholder: '70' },
-  { id: 'glucose', label: 'Blood Glucose', unit: 'mg/dL', placeholder: '100' },
+  { id: 'glucose', label: 'Blood sugar', unit: 'mg/dL', placeholder: '100' },
   { id: 'temperature', label: 'Temperature', unit: '°C', placeholder: '36.6' },
-  { id: 'oxygen', label: 'Oxygen Saturation', unit: '%', placeholder: '98' },
+  { id: 'oxygen', label: 'Oxygen level', unit: '%', placeholder: '98' },
 ];
 
 interface VitalsInputProps {
@@ -63,7 +63,7 @@ export default function VitalsInput({ isOpen, onClose, patientId }: VitalsInputP
                 key={vitalType.id}
                 type="button"
                 onClick={() => setSelectedType(vitalType.id)}
-                className={`p-3 rounded-xl border-2 text-left transition-all ${
+                className={`p-3 rounded-xl border-2 text-left transition-colors ${
                   selectedType === vitalType.id
                     ? 'border-primary-500 bg-primary-50'
                     : 'border-gray-200 hover:border-gray-300'

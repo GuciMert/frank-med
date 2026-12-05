@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { X } from 'lucide-react';
 
 interface ModalProps {
   isOpen: boolean;
@@ -46,13 +47,13 @@ export default function Modal({ isOpen, onClose, children, title, closeOnBackdro
       >
         {title && (
           <div className="flex items-center justify-between mb-4 gap-3">
-            <h2 id="modal-title" className="text-xl font-bold text-gray-900">{title}</h2>
+            <h2 id="modal-title" className="text-xl font-semibold text-gray-900">{title}</h2>
             <button
               onClick={onClose}
-              className="w-12 h-12 flex items-center justify-center rounded-full text-gray-600 hover:text-gray-900 hover:bg-gray-100 text-3xl leading-none shrink-0"
+              className="w-12 h-12 flex items-center justify-center rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors shrink-0"
               aria-label="Close"
             >
-              &times;
+              <X size={24} strokeWidth={1.75} aria-hidden="true" />
             </button>
           </div>
         )}

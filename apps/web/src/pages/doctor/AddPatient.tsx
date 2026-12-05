@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../lib/api';
+import { ArrowLeft } from 'lucide-react';
 import LoadingSpinner from '../../components/LoadingSpinner';
 
 const HEALTH_CONDITIONS = [
@@ -66,7 +67,7 @@ export default function AddPatient() {
     return (
       <div className="p-4 max-w-lg">
         <div className="card">
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">{created.fullName} is set up</h1>
+          <h1 className="text-2xl font-semibold text-gray-900 mb-2">{created.fullName} is set up</h1>
           <p className="text-gray-700 mb-4">They can sign in with:</p>
           <dl className="bg-gray-50 rounded-xl p-4 space-y-2 mb-4">
             <div>
@@ -119,12 +120,13 @@ export default function AddPatient() {
     <div className="p-4">
       <Link
         to="/doctor/patients"
-        className="text-primary-600 hover:text-primary-700 mb-4 inline-block"
+        className="inline-flex items-center gap-2 text-primary-700 hover:text-primary-800 mb-4 min-h-touch"
       >
-        ← Back to patients
+        <ArrowLeft size={20} strokeWidth={1.75} aria-hidden="true" />
+        Back to patients
       </Link>
 
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">Add a patient</h1>
+      <h1 className="text-2xl font-semibold text-gray-900 mb-6">Add a patient</h1>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Basic Info */}
@@ -134,14 +136,14 @@ export default function AddPatient() {
           <div className="space-y-4">
             <div>
               <label className="block text-gray-700 font-medium mb-2">
-                Full Name *
+                Full name *
               </label>
               <input
                 type="text"
                 value={formData.fullName}
                 onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                 className="input"
-                placeholder="e.g., John Smith"
+                placeholder="Maria Rossi"
                 required
               />
             </div>
@@ -175,7 +177,7 @@ export default function AddPatient() {
 
             <div>
               <label className="block text-gray-700 font-medium mb-2">
-                Date of Birth
+                Date of birth
               </label>
               <input
                 type="date"
@@ -205,7 +207,7 @@ export default function AddPatient() {
 
         {/* Health Conditions */}
         <div className="card">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Health Conditions</h2>
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">Health conditions</h2>
 
           <div className="flex flex-wrap gap-2 mb-4">
             {HEALTH_CONDITIONS.map(condition => (
@@ -213,10 +215,10 @@ export default function AddPatient() {
                 key={condition}
                 type="button"
                 onClick={() => toggleCondition(condition)}
-                className={`px-3 py-2 rounded-lg border-2 text-sm transition-all ${
+                className={`px-3 py-2 rounded-lg border-2 text-sm transition-colors ${
                   formData.healthConditions.includes(condition)
-                    ? 'border-primary-500 bg-primary-50 text-primary-700'
-                    : 'border-gray-200 hover:border-gray-300'
+                    ? 'border-primary-600 bg-primary-50 text-primary-800'
+                    : 'border-gray-300 hover:border-gray-400'
                 }`}
               >
                 {condition}
@@ -250,13 +252,13 @@ export default function AddPatient() {
                 {formData.healthConditions.map(condition => (
                   <span
                     key={condition}
-                    className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm flex items-center gap-2"
+                    className="bg-gray-100 text-gray-800 px-2 py-1 rounded-md text-sm flex items-center gap-2"
                   >
                     {condition}
                     <button
                       type="button"
                       onClick={() => toggleCondition(condition)}
-                      className="text-blue-600 hover:text-blue-800"
+                      className="text-gray-700 hover:text-gray-900"
                     >
                       x
                     </button>
@@ -269,12 +271,12 @@ export default function AddPatient() {
 
         {/* Additional Info */}
         <div className="card">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Additional Information</h2>
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">Other details</h2>
 
           <div className="space-y-4">
             <div>
               <label className="block text-gray-700 font-medium mb-2">
-                Emergency Contact Phone
+                Emergency contact phone
               </label>
               <input
                 type="tel"
@@ -287,7 +289,7 @@ export default function AddPatient() {
 
             <div>
               <label className="block text-gray-700 font-medium mb-2">
-                Cognitive Notes
+                Notes on memory or understanding
               </label>
               <textarea
                 value={formData.cognitiveNotes}
@@ -313,7 +315,7 @@ export default function AddPatient() {
           disabled={mutation.isPending}
           className="btn btn-primary w-full"
         >
-          {mutation.isPending ? <LoadingSpinner size="sm" /> : 'Register Patient'}
+          {mutation.isPending ? <LoadingSpinner size="sm" /> : 'Add patient'}
         </button>
       </form>
     </div>

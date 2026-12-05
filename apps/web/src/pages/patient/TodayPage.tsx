@@ -8,6 +8,7 @@ import Modal from '../../components/Modal';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import SideEffectsModal from '../../components/SideEffectsModal';
 import InsightCard from '../../components/InsightCard';
+import DoseSlots from '../../components/DoseSlots';
 import type { TodayDosesResponse } from '@frank-med/shared';
 
 type Dose = TodayDosesResponse['events'][number] & { scheduledAt?: string };
@@ -110,30 +111,29 @@ export default function PatientTodayPage() {
 
   const events = data.events as Dose[];
   const { total, completed, skipped, missed } = data.summary;
-  const handled = completed + (skipped ?? 0);
-  const allDone = total > 0 && handled === total;
+  const allDone = total > 0 && completed + (skipped ?? 0) === total;
   const nextDose = events.find((e) => e.status === 'pending' || e.status === 'snoozed');
   const isMissedSelection = selectedDose?.status === 'missed';
 
   return (
     <div className="p-4">
-      {/* Greeting */}
+      {/* The date leads: it's the first thing Frank needs to be sure of */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">
+        <h1 className="text-3xl font-semibold text-gray-900">{formatDate(data.date, 'EEEE d MMMM')}</h1>
+        <p className="text-lg text-gray-600 mt-1">
           {getGreeting()}, {firstName(user?.fullName)}
-        </h1>
-        <p className="text-gray-600 mt-1">{formatDate(data.date, 'EEEE d MMMM')}</p>
+        </p>
       </div>
 
-      {/* Where the day stands, in a sentence */}
+      {/* Where the day stands: a sentence and the pill box */}
       {total > 0 && (
-        <div className="card mb-6 bg-gradient-to-r from-primary-50 to-primary-100">
-          <p className="text-2xl font-bold text-gray-900">
+        <div className="card mb-6">
+          <p className="text-xl font-semibold text-gray-900">
             {allDone
-              ? "You're all done for today."
+              ? "You're all done for today"
               : `${completed} of ${total} taken so far`}
           </p>
-          <p className="text-gray-700 mt-1">
+          <p className="text-gray-600 mt-1">
             {allDone
               ? 'Nothing else to take. See you tomorrow.'
               : nextDose
@@ -142,18 +142,8 @@ export default function PatientTodayPage() {
                   ? 'Some doses are marked as missed. If you took them, tap "Yes, I took it".'
                   : ''}
           </p>
-          <div
-            className="mt-3 h-3 bg-white/70 rounded-full overflow-hidden"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={total}
-            aria-valuenow={handled}
-            aria-label="Medicines handled today"
-          >
-            <div
-              className="h-full bg-primary-500 rounded-full transition-all duration-500"
-              style={{ width: `${total ? (handled / total) * 100 : 0}%` }}
-            />
+          <div className="mt-4">
+            <DoseSlots doses={events.map((e) => ({ time: e.scheduledTime, status: e.status }))} />
           </div>
         </div>
       )}
@@ -292,7 +282,7 @@ export default function PatientTodayPage() {
       {toast && (
         <div
           role="status"
-          className="fixed left-4 right-4 bottom-24 z-50 mx-auto max-w-md bg-gray-900 text-white text-lg rounded-2xl px-5 py-4 shadow-xl animate-fade-in"
+          className="fixed left-4 right-4 bottom-24 z-50 mx-auto max-w-md bg-gray-900 text-white text-lg rounded-xl px-5 py-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] animate-fade-in"
         >
           {toast}
         </div>

@@ -128,8 +128,8 @@ export default function SideEffectsModal({
                         ? level.id === 'severe'
                           ? 'border-red-500 bg-red-50 text-red-700'
                           : level.id === 'moderate'
-                          ? 'border-yellow-500 bg-yellow-50 text-yellow-800'
-                          : 'border-green-500 bg-green-50 text-green-700'
+                          ? 'border-amber-600 bg-amber-50 text-amber-900'
+                          : 'border-primary-600 bg-primary-50 text-primary-700'
                         : 'border-gray-200 text-gray-700'
                     }`}
                   >

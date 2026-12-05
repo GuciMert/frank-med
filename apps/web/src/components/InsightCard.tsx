@@ -13,10 +13,11 @@ interface InsightCardProps {
   audience?: 'patient' | 'clinician';
 }
 
-const severityConfig = {
-  info: { box: 'bg-blue-50 border-blue-200', icon: '👍' },
-  warning: { box: 'bg-yellow-50 border-yellow-200', icon: '💡' },
-  alert: { box: 'bg-red-50 border-red-200', icon: '⚠️' },
+// A small dot carries the severity; the card itself stays calm
+const severityDot = {
+  info: 'bg-primary-600',
+  warning: 'bg-amber-600',
+  alert: 'bg-red-700',
 };
 
 function patientTip(insight: Insight): string | null {
@@ -38,15 +39,17 @@ function patientTip(insight: Insight): string | null {
 }
 
 export default function InsightCard({ insight, audience = 'clinician' }: InsightCardProps) {
-  const config = severityConfig[insight.severity] ?? severityConfig.info;
   const tip = audience === 'patient' ? patientTip(insight) : null;
 
   return (
-    <div className={classNames('rounded-xl border-2 p-4 flex items-start gap-3', config.box)}>
-      <span className="text-2xl leading-none" aria-hidden="true">{config.icon}</span>
+    <div className="card flex items-start gap-3">
+      <span
+        className={classNames('mt-2 w-2.5 h-2.5 rounded-full shrink-0', severityDot[insight.severity] ?? severityDot.info)}
+        aria-hidden="true"
+      />
       <div className="flex-1">
         <p className="font-medium text-gray-900">{insight.message}</p>
-        {tip && <p className="text-gray-700 mt-1">{tip}</p>}
+        {tip && <p className="text-gray-600 mt-1">{tip}</p>}
       </div>
     </div>
   );

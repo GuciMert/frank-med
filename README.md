@@ -59,6 +59,26 @@ Frank can mark a dose as taken from 2 hours before it's due. If the app marked a
 
 Patients decide what their family can see (medicines, history, health readings, alerts) under Me → "Who can see my medicines". Doctors can't change those settings for them.
 
+## How it looks
+
+Most people using FrankMed are in their seventies or eighties, so the screens are designed for them first and everyone else second.
+
+<p>
+  <img src="docs/screenshots/today.png" width="240" alt="Frank's Today screen: the date, his pill box for 8:00 and 20:00, and the first medicine card">
+  <img src="docs/screenshots/week.png" width="240" alt="My week: each day drawn as a pill-box compartment, with a short summary above">
+  <img src="docs/screenshots/family.png" width="240" alt="Marco's home screen: the same pill box for Frank, showing what was taken and what was missed">
+</p>
+
+The Today screen opens with the date, because that's what Frank most often needs to check. His greeting sits underneath it.
+
+Each time of day is drawn like a compartment in a weekly pill box, with one dot per medicine. A dot fills in when that dose is taken and turns into a red ring when it's missed. Marco sees the same pill box on his home screen, and the calendar in "My week" draws whole days the same way.
+
+Only one colour means "do this": the dark green of the cross outside Italian pharmacies. It marks the dose to take now and the doses already taken. Red is kept for things that went wrong, like a missed dose. Everything else is grey.
+
+The text is set in Atkinson Hyperlegible Next, a typeface the Braille Institute designed so that similar characters can't be mistaken for one another. That's why the zero has a slash and the one has a foot. The font ships with the app, so it works offline and nothing is fetched from Google.
+
+"Bigger text and buttons" is on for every new user, buttons are never shorter than 48 px, and the text colours were picked to keep at least 4.5:1 contrast with their background.
+
 ## Before using it with real people
 
 This started as a learning project. A few things matter before it goes anywhere near a real patient:

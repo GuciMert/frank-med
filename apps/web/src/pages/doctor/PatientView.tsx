@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import { getFrequencyDisplay, formatTime, formatDate, classNames } from '../../lib/utils';
+import { ArrowLeft, Plus, TriangleAlert } from 'lucide-react';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import AdherenceScore from '../../components/AdherenceScore';
 import InsightCard from '../../components/InsightCard';
@@ -105,7 +106,7 @@ export default function DoctorPatientView() {
   const tabs = [
     { id: 'overview', label: 'Overview' },
     { id: 'vitals', label: 'Vitals' },
-    { id: 'side-effects', label: 'Side Effects' },
+    { id: 'side-effects', label: 'Side effects' },
     { id: 'history', label: 'History' },
   ];
 
@@ -114,19 +115,20 @@ export default function DoctorPatientView() {
       {/* Back link */}
       <Link
         to="/doctor/patients"
-        className="text-primary-600 hover:text-primary-700 mb-4 inline-block"
+        className="inline-flex items-center gap-2 text-primary-700 hover:text-primary-800 mb-4 min-h-touch"
       >
-        ← Back to patients
+        <ArrowLeft size={20} strokeWidth={1.75} aria-hidden="true" />
+        Back to patients
       </Link>
 
       {/* Patient header */}
       <div className="card mb-4">
-        <div className="flex items-start justify-between">
+        <div className="flex items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">{patient.user?.fullName}</h1>
-            <p className="text-gray-500">{patient.user?.email}</p>
+            <h1 className="text-2xl font-semibold text-gray-900">{patient.user?.fullName}</h1>
+            <p className="text-gray-600">{patient.user?.email}</p>
             {patient.dateOfBirth && (
-              <p className="text-sm text-gray-500 mt-1">DOB: {patient.dateOfBirth}</p>
+              <p className="text-gray-600 mt-1">Born {formatDate(patient.dateOfBirth, 'd MMMM yyyy')}</p>
             )}
           </div>
           {adherenceData && (
@@ -143,7 +145,7 @@ export default function DoctorPatientView() {
             {patient.healthConditions.map((condition: string, i: number) => (
               <span
                 key={i}
-                className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm"
+                className="bg-gray-100 text-gray-800 px-2 py-1 rounded-md"
               >
                 {condition}
               </span>
@@ -160,25 +162,34 @@ export default function DoctorPatientView() {
 
       {/* Drug Interactions Warning */}
       {interactionsData?.interactions && interactionsData.interactions.length > 0 && (
-        <div className="card mb-4 bg-red-50 border-red-200">
-          <h3 className="font-semibold text-red-800 mb-2">Some of these medicines interact</h3>
-          <div className="space-y-2">
+        <div className="card mb-4">
+          <h3 className="flex items-center gap-2 font-semibold text-gray-900 mb-3">
+            <TriangleAlert size={20} strokeWidth={1.75} className="text-amber-700" aria-hidden="true" />
+            Some of these medicines interact
+          </h3>
+          <ul className="space-y-3">
             {interactionsData.interactions.map((interaction: any, i: number) => (
-              <div key={i} className="text-sm">
-                <span className={classNames(
-                  'inline-block px-2 py-0.5 rounded text-xs font-medium mr-2',
-                  interaction.severity === 'contraindicated' ? 'bg-red-600 text-white' :
-                  interaction.severity === 'major' ? 'bg-red-500 text-white' :
-                  interaction.severity === 'moderate' ? 'bg-yellow-500 text-white' :
-                  'bg-gray-500 text-white'
-                )}>
-                  {interaction.severity}
-                </span>
-                <strong>{interaction.medication1}</strong> + <strong>{interaction.medication2}</strong>
-                <p className="text-red-700 mt-1">{interaction.description}</p>
-              </div>
+              <li key={i}>
+                <p className="flex flex-wrap items-center gap-x-2">
+                  <span className="font-medium text-gray-900">
+                    {interaction.medication1} + {interaction.medication2}
+                  </span>
+                  <span className="flex items-center gap-1.5 text-sm text-gray-700">
+                    <span
+                      className={classNames(
+                        'w-2.5 h-2.5 rounded-full',
+                        ['contraindicated', 'major'].includes(interaction.severity) ? 'bg-red-700' :
+                        interaction.severity === 'moderate' ? 'bg-amber-600' : 'bg-gray-400'
+                      )}
+                      aria-hidden="true"
+                    />
+                    {interaction.severity === 'contraindicated' ? 'Do not combine' : interaction.severity}
+                  </span>
+                </p>
+                <p className="text-gray-700 mt-1">{interaction.description}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
 
@@ -192,16 +203,17 @@ export default function DoctorPatientView() {
       )}
 
       {/* Tabs */}
-      <div className="flex gap-2 mb-4 overflow-x-auto">
+      <div className="inline-flex max-w-full gap-1 p-1 mb-6 overflow-x-auto rounded-lg border border-gray-300 bg-white">
         {tabs.map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id as any)}
+            aria-pressed={activeTab === tab.id}
             className={classNames(
-              'px-4 py-2 rounded-lg font-medium whitespace-nowrap',
+              'px-4 min-h-[44px] rounded-md font-medium whitespace-nowrap transition-colors',
               activeTab === tab.id
-                ? 'bg-primary-600 text-white'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                ? 'bg-primary-50 text-primary-800'
+                : 'text-gray-700 hover:bg-gray-100'
             )}
           >
             {tab.label}
@@ -212,49 +224,45 @@ export default function DoctorPatientView() {
       {/* Tab Content */}
       {activeTab === 'overview' && (
         <>
-          {/* Add prescription button */}
-          <Link
-            to={`/doctor/patients/${patientId}/prescriptions/new`}
-            className="btn btn-primary w-full mb-6"
-          >
-            + Add a prescription
-          </Link>
-
-          {/* Active prescriptions */}
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">
-            Active Prescriptions ({activePrescriptions.length})
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h2 className="text-lg font-semibold text-gray-900">
+              Active prescriptions ({activePrescriptions.length})
+            </h2>
+            <Link to={`/doctor/patients/${patientId}/prescriptions/new`} className="btn btn-primary">
+              <Plus size={20} strokeWidth={1.75} aria-hidden="true" />
+              Add a prescription
+            </Link>
+          </div>
 
           {prescriptionsLoading ? (
             <LoadingSpinner size="md" className="py-4" />
           ) : activePrescriptions.length === 0 ? (
             <div className="card text-center py-6 mb-6">
-              <p className="text-gray-500">No active prescriptions</p>
+              <p className="text-gray-600">No active prescriptions</p>
             </div>
           ) : (
             <div className="space-y-4 mb-6">
               {activePrescriptions.map((rx) => (
                 <div key={rx.id} className="card">
-                  <div className="flex items-start justify-between mb-2">
+                  <div className="flex items-start justify-between gap-3 mb-2">
                     <div>
                       <h3 className="font-semibold text-gray-900">
-                        {rx.medicationName} {rx.medicationStrength}
+                        {rx.medicationName} <span className="font-normal text-gray-600">{rx.medicationStrength}</span>
                       </h3>
-                      <p className="text-gray-600">{rx.dosage}</p>
-                      <p className="text-sm text-gray-500">
-                        {getFrequencyDisplay(rx.frequency)}
+                      <p className="text-gray-700">
+                        {rx.dosage} · {getFrequencyDisplay(rx.frequency).toLowerCase()}
                       </p>
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex gap-1 shrink-0">
                       <Link
                         to={`/doctor/prescriptions/${rx.id}/edit`}
-                        className="text-primary-600 hover:text-primary-700 text-sm"
+                        className="inline-flex items-center px-3 min-h-touch rounded-lg text-primary-700 hover:bg-gray-100 transition-colors"
                       >
                         Edit
                       </Link>
                       <button
                         onClick={() => handleDiscontinue(rx.id, rx.medicationName)}
-                        className="text-red-600 hover:text-red-700 text-sm"
+                        className="inline-flex items-center px-3 min-h-touch rounded-lg text-red-700 hover:bg-gray-100 transition-colors"
                       >
                         Stop
                       </button>
@@ -262,13 +270,14 @@ export default function DoctorPatientView() {
                   </div>
 
                   {rx.instructions && (
-                    <p className="text-sm text-gray-500 mb-2">{rx.instructions}</p>
+                    <p className="text-gray-600 mb-2">{rx.instructions}</p>
                   )}
 
                   {rx.clinicalNotes && (
-                    <p className="text-sm text-yellow-700 bg-yellow-50 p-2 rounded mb-2">
-                      Note: {rx.clinicalNotes}
-                    </p>
+                    <div className="bg-gray-100 p-3 rounded-lg mb-2">
+                      <p className="text-sm text-gray-600">Note</p>
+                      <p className="text-gray-900">{rx.clinicalNotes}</p>
+                    </div>
                   )}
 
                   {rx.schedules && rx.schedules.length > 0 && (
@@ -276,7 +285,7 @@ export default function DoctorPatientView() {
                       {rx.schedules.map((schedule: any) => (
                         <span
                           key={schedule.id}
-                          className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-sm"
+                          className="bg-gray-100 text-gray-800 px-2 py-1 rounded-md text-sm"
                         >
                           {formatTime(schedule.time)}
                         </span>
@@ -284,9 +293,9 @@ export default function DoctorPatientView() {
                     </div>
                   )}
 
-                  <p className="text-xs text-gray-400 mt-3">
-                    Started: {formatDate(rx.startDate)}
-                    {rx.endDate && ` | Ends: ${formatDate(rx.endDate)}`}
+                  <p className="text-sm text-gray-600 mt-3">
+                    Started {formatDate(rx.startDate)}
+                    {rx.endDate && ` · ends ${formatDate(rx.endDate)}`}
                   </p>
                 </div>
               ))}
@@ -296,17 +305,17 @@ export default function DoctorPatientView() {
           {/* Inactive prescriptions */}
           {inactivePrescriptions.length > 0 && (
             <>
-              <h2 className="text-lg font-semibold text-gray-500 mb-4">
-                Discontinued ({inactivePrescriptions.length})
+              <h2 className="text-lg font-semibold text-gray-700 mt-8 mb-4">
+                Stopped ({inactivePrescriptions.length})
               </h2>
               <div className="space-y-3">
                 {inactivePrescriptions.map((rx) => (
-                  <div key={rx.id} className="card bg-gray-50 opacity-75">
-                    <h3 className="font-medium text-gray-600">
+                  <div key={rx.id} className="card bg-gray-50">
+                    <h3 className="font-medium text-gray-700">
                       {rx.medicationName} {rx.medicationStrength}
                     </h3>
-                    <p className="text-sm text-gray-500">
-                      {rx.startDate} to {rx.endDate || 'ongoing'}
+                    <p className="text-sm text-gray-600">
+                      {formatDate(rx.startDate)} to {rx.endDate ? formatDate(rx.endDate) : 'ongoing'}
                     </p>
                   </div>
                 ))}
@@ -330,19 +339,17 @@ export default function DoctorPatientView() {
               {Object.entries(vitalsData.latest).map(([type, data]: [string, any]) => (
                 <div
                   key={type}
-                  className={classNames(
-                    'card',
-                    data.isNormal ? 'bg-green-50' : 'bg-red-50'
-                  )}
+                  className="card"
                 >
-                  <div className="text-sm text-gray-500 capitalize">
+                  <div className="text-gray-600 first-letter:uppercase">
                     {type.replace(/_/g, ' ')}
                   </div>
-                  <div className="text-2xl font-bold">
+                  <div className={classNames('text-2xl font-semibold', data.isNormal ? 'text-gray-900' : 'text-red-700')}>
                     {data.value}
                   </div>
-                  <div className="text-xs text-gray-400">
-                    {formatDate(data.measuredAt, 'MMM d, HH:mm')}
+                  {!data.isNormal && <div className="text-sm text-red-700">Outside the usual range</div>}
+                  <div className="text-sm text-gray-600">
+                    {formatDate(data.measuredAt, 'd MMM, HH:mm')}
                   </div>
                 </div>
               ))}
@@ -365,16 +372,16 @@ export default function DoctorPatientView() {
                     <span className="font-medium">{se.medicationName}</span>
                     {se.severity !== 'none' && <span className={classNames(
                       'text-xs px-2 py-1 rounded',
-                      se.severity === 'severe' ? 'bg-red-100 text-red-700' :
-                      se.severity === 'moderate' ? 'bg-yellow-100 text-yellow-700' :
-                      'bg-green-100 text-green-700'
+                      se.severity === 'severe' ? 'bg-red-50 text-red-800' :
+                      se.severity === 'moderate' ? 'bg-amber-50 text-amber-800' :
+                      'bg-primary-50 text-primary-700'
                     )}>
                       {se.severity}
                     </span>}
                   </div>
                   <div className="flex flex-wrap gap-1 mb-2">
                     {se.effects.includes('none') ? (
-                      <span className="text-green-700 text-sm">Reported feeling fine</span>
+                      <span className="text-primary-700 text-sm">Reported feeling fine</span>
                     ) : se.effects.map((effect: string, i: number) => (
                       <span key={i} className="bg-gray-100 px-2 py-1 rounded text-sm">
                         {effect.replace(/_/g, ' ')}
@@ -382,8 +389,8 @@ export default function DoctorPatientView() {
                     ))}
                   </div>
                   {se.notes && <p className="text-sm text-gray-600">{se.notes}</p>}
-                  <p className="text-xs text-gray-400 mt-2">
-                    {formatDate(se.reportedAt, 'MMM d, yyyy HH:mm')}
+                  <p className="text-sm text-gray-600 mt-2">
+                    {formatDate(se.reportedAt, 'd MMM yyyy, HH:mm')}
                   </p>
                 </div>
               ))}

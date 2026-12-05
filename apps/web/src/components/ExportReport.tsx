@@ -90,7 +90,7 @@ export default function ExportReport({ isOpen, onClose, patientId, patientName }
     doc.setTextColor(255, 255, 255);
     doc.setFontSize(24);
     doc.setFont('helvetica', 'bold');
-    doc.text('Medication Adherence Report', 20, 25);
+    doc.text('Medicine report', 20, 25);
 
     // Patient info section
     doc.setTextColor(0, 0, 0);
@@ -149,7 +149,7 @@ export default function ExportReport({ isOpen, onClose, patientId, patientName }
     // Detailed log table
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(14);
-    doc.text('Detailed Log', 20, 140);
+    doc.text('Dose by dose', 20, 140);
 
     // Prepare table data
     const tableData = events.map(event => [
@@ -224,7 +224,7 @@ export default function ExportReport({ isOpen, onClose, patientId, patientName }
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Export Report">
+    <Modal isOpen={isOpen} onClose={onClose} title="Download a report">
       <div className="space-y-4">
         {/* Date Range Selection */}
         <div>
@@ -233,9 +233,9 @@ export default function ExportReport({ isOpen, onClose, patientId, patientName }
           </label>
           <div className="flex gap-2">
             {[
-              { value: 'week', label: 'Last 7 Days' },
-              { value: 'month', label: 'This Month' },
-              { value: 'custom', label: 'Custom' },
+              { value: 'week', label: 'Last 7 days' },
+              { value: 'month', label: 'This month' },
+              { value: 'custom', label: 'Pick dates' },
             ].map((option) => (
               <button
                 key={option.value}
@@ -306,7 +306,7 @@ export default function ExportReport({ isOpen, onClose, patientId, patientName }
               onClick={() => setExportFormat('csv')}
               className={`flex-1 py-3 px-4 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2 ${
                 exportFormat === 'csv'
-                  ? 'bg-green-100 text-green-700 border-2 border-green-500'
+                  ? 'bg-primary-50 text-primary-700 border-2 border-primary-600'
                   : 'bg-gray-100 text-gray-700 border-2 border-transparent hover:bg-gray-200'
               }`}
             >

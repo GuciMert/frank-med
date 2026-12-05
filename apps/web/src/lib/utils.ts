@@ -18,7 +18,7 @@ export function formatClockTime(isoString: string): string {
   return clockFormat.format(new Date(isoString));
 }
 
-export function formatDate(dateString: string, formatStr: string = 'MMM d, yyyy'): string {
+export function formatDate(dateString: string, formatStr: string = 'd MMM yyyy'): string {
   return format(parseISO(dateString), formatStr);
 }
 
@@ -28,7 +28,7 @@ export function formatDate(dateString: string, formatStr: string = 'MMM d, yyyy'
  */
 export function formatDateTime(isoString: string, timezone?: string): string {
   const date = timezone ? utcToZonedTime(parseISO(isoString), timezone) : parseISO(isoString);
-  return `${format(date, 'MMM d, yyyy')} ${clockFormat.format(timezone ? date : new Date(isoString))}`;
+  return `${format(date, 'd MMM yyyy')}, ${clockFormat.format(timezone ? date : new Date(isoString))}`;
 }
 
 export function getStatusColor(status: string): string {
@@ -87,8 +87,9 @@ export function calculateAdherenceRate(taken: number, total: number): number {
   return Math.round((taken / total) * 100);
 }
 
+// A good rate is the normal case and stays neutral; only a problem gets a colour
 export function getAdherenceColor(rate: number): string {
-  if (rate >= 80) return 'text-green-600';
-  if (rate >= 50) return 'text-yellow-600';
-  return 'text-red-600';
+  if (rate >= 80) return 'text-gray-900';
+  if (rate >= 50) return 'text-amber-700';
+  return 'text-red-700';
 }

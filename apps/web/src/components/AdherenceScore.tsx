@@ -7,6 +7,7 @@ interface AdherenceScoreProps {
   showLabel?: boolean;
 }
 
+// The figure in plain type; a small dot and word carry the risk level
 export default function AdherenceScore({
   score,
   riskLevel,
@@ -14,46 +15,30 @@ export default function AdherenceScore({
   showLabel = true,
 }: AdherenceScoreProps) {
   const sizeClasses = {
-    sm: 'w-12 h-12 text-lg',
-    md: 'w-20 h-20 text-2xl',
-    lg: 'w-28 h-28 text-4xl',
+    sm: 'text-xl',
+    md: 'text-3xl',
+    lg: 'text-4xl',
   };
 
-  const colorClasses = {
-    good: 'text-green-600 border-green-500 bg-green-50',
-    warning: 'text-yellow-600 border-yellow-500 bg-yellow-50',
-    danger: 'text-red-600 border-red-500 bg-red-50',
+  const dotClasses = {
+    good: 'bg-primary-600',
+    warning: 'bg-amber-600',
+    danger: 'bg-red-700',
   };
 
   const labelText = {
-    good: 'On Track',
-    warning: 'Needs Attention',
-    danger: 'At Risk',
+    good: 'On track',
+    warning: 'Needs attention',
+    danger: 'At risk',
   };
 
   return (
-    <div className="flex flex-col items-center">
-      <div
-        className={classNames(
-          'rounded-full border-4 flex items-center justify-center font-bold',
-          sizeClasses[size],
-          colorClasses[riskLevel]
-        )}
-      >
-        {score}%
-      </div>
-      {showLabel && (
-        <span
-          className={classNames(
-            'mt-2 text-sm font-medium',
-            riskLevel === 'good' ? 'text-green-600' :
-            riskLevel === 'warning' ? 'text-yellow-600' :
-            'text-red-600'
-          )}
-        >
-          {labelText[riskLevel]}
-        </span>
-      )}
+    <div className="flex flex-col items-end text-right shrink-0">
+      <span className={classNames('font-semibold text-gray-900 leading-none', sizeClasses[size])}>{score}%</span>
+      <span className="mt-1 flex items-center gap-2 text-sm font-medium text-gray-700">
+        <span className={classNames('w-2.5 h-2.5 rounded-full', dotClasses[riskLevel])} aria-hidden="true" />
+        {showLabel ? labelText[riskLevel] : <span className="sr-only">{labelText[riskLevel]}</span>}
+      </span>
     </div>
   );
 }

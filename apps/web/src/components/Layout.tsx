@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Pill, CalendarDays, User, House, Bell, ChartColumn, Users } from 'lucide-react';
 import { useAuthStore } from '../stores/auth';
 import { classNames } from '../lib/utils';
 import Modal from './Modal';
@@ -26,36 +27,44 @@ export default function Layout({ children }: LayoutProps) {
   const isCaregiver = user?.roles.includes('caregiver');
 
   const patientNav = [
-    { name: 'Today', path: '/today', icon: '💊' },
-    { name: 'My week', path: '/history', icon: '📅' },
-    { name: 'Me', path: '/profile', icon: '👤' },
+    { name: 'Today', path: '/today', icon: Pill },
+    { name: 'My week', path: '/history', icon: CalendarDays },
+    { name: 'Me', path: '/profile', icon: User },
   ];
 
   const caregiverNav = [
-    { name: 'Home', path: '/caregiver', icon: '🏠' },
-    { name: 'Alerts', path: '/caregiver/alerts', icon: '🔔' },
-    { name: 'Reports', path: '/caregiver/reports', icon: '📊' },
+    { name: 'Home', path: '/caregiver', icon: House },
+    { name: 'Alerts', path: '/caregiver/alerts', icon: Bell },
+    { name: 'Reports', path: '/caregiver/reports', icon: ChartColumn },
   ];
 
-  const doctorNav = [
-    { name: 'Patients', path: '/doctor/patients', icon: '👥' },
-  ];
-
-  const navItems = isPatient ? patientNav : isCaregiver ? caregiverNav : doctorNav;
+  // Doctors have one section, so it lives in the header instead of a one-tab bar
+  const navItems = isPatient ? patientNav : isCaregiver ? caregiverNav : [];
 
   return (
     <div className="min-h-screen flex flex-col">
       {/* Header */}
-      <header className="bg-primary-600 text-white px-4 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <img src="/icons/pill-192.svg" alt="" className="w-8 h-8" />
-          <span className="font-bold text-lg">FrankMed</span>
+      <header className="h-16 bg-white border-b border-gray-200 px-4 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-4">
+          <span className="flex items-center gap-2 text-lg font-semibold text-gray-900">
+            <Pill size={24} strokeWidth={1.75} className="text-primary-600" aria-hidden="true" />
+            FrankMed
+          </span>
+          {navItems.length === 0 && (
+            <Link
+              to="/doctor/patients"
+              className="flex items-center gap-2 px-3 min-h-touch rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
+            >
+              <Users size={20} strokeWidth={1.75} aria-hidden="true" />
+              Patients
+            </Link>
+          )}
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-sm opacity-90 hidden sm:inline">{user?.fullName}</span>
+          <span className="text-gray-600 hidden sm:inline">{user?.fullName}</span>
           <button
             onClick={() => setConfirmSignOut(true)}
-            className="text-base font-medium bg-white/20 hover:bg-white/30 px-4 min-h-touch rounded-xl"
+            className="text-base font-medium text-gray-800 border border-gray-300 hover:bg-gray-100 px-4 min-h-touch rounded-lg transition-colors"
           >
             Sign out
           </button>
@@ -63,7 +72,7 @@ export default function Layout({ children }: LayoutProps) {
       </header>
 
       {/* Main content */}
-      <main className="flex-1 overflow-auto pb-20">
+      <main className={classNames('flex-1 overflow-auto', navItems.length > 0 && 'pb-24')}>
         {children}
       </main>
 
@@ -84,6 +93,7 @@ export default function Layout({ children }: LayoutProps) {
       </Modal>
 
       {/* Bottom navigation */}
+      {navItems.length > 0 && (
       <nav aria-label="Main" className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 safe-bottom">
         <div className="flex justify-around py-2">
           {navItems.map((item) => {
@@ -98,19 +108,20 @@ export default function Layout({ children }: LayoutProps) {
                 to={item.path}
                 aria-current={isActive ? 'page' : undefined}
                 className={classNames(
-                  'flex flex-col items-center px-4 py-2 rounded-lg transition-colors min-w-[80px]',
+                  'flex flex-col items-center gap-1 px-4 py-2 rounded-lg transition-colors min-w-[80px]',
                   isActive
-                    ? 'text-primary-600 bg-primary-50'
-                    : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+                    ? 'text-primary-700 bg-primary-50'
+                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
                 )}
               >
-                <span className="text-2xl" aria-hidden="true">{item.icon}</span>
-                <span className="text-xs font-medium mt-1">{item.name}</span>
+                <item.icon size={24} strokeWidth={1.75} aria-hidden="true" />
+                <span className="text-sm font-medium">{item.name}</span>
               </Link>
             );
           })}
         </div>
       </nav>
+      )}
     </div>
   );
 }

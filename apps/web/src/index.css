@@ -65,6 +65,7 @@ html {
 
 body {
   @apply bg-gray-50 text-gray-900 antialiased;
+  font-variant-numeric: tabular-nums;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -83,16 +84,17 @@ body {
   font-size: 0.9rem;
 }
 
-/* Large touch targets */
+/* Large touch targets. inline-flex so a link styled as a button takes its
+   full size (as an inline <a> it overlapped whatever came next). */
 .btn {
   min-height: var(--button-min-height);
   padding: var(--button-padding);
-  @apply rounded-xl font-semibold text-lg transition-all;
-  @apply active:scale-95 focus:outline-none focus:ring-4;
+  @apply inline-flex items-center justify-center gap-2 text-center rounded-xl font-semibold text-lg;
+  @apply transition-[color,background-color,border-color,transform] active:scale-[0.98] focus:outline-none focus:ring-4;
 }
 
 .senior-mode .btn {
-  @apply text-xl font-bold;
+  @apply text-xl font-semibold;
   min-height: 4rem;
 }
 
@@ -119,7 +121,7 @@ body {
 }
 
 .btn-secondary {
-  @apply bg-gray-200 text-gray-800 hover:bg-gray-300;
+  @apply bg-gray-100 text-gray-900 border border-gray-300 hover:bg-gray-200;
   @apply focus:ring-gray-300;
 }
 
@@ -135,19 +137,20 @@ body {
 /* Card styles */
 .card {
   padding: var(--card-padding);
-  @apply bg-white rounded-2xl shadow-sm border border-gray-100;
+  @apply bg-white rounded-2xl shadow-sm border border-gray-200;
 }
 
 .senior-mode .card {
-  @apply rounded-3xl shadow-md border-2 border-gray-200;
+  @apply border-2 border-gray-300;
   padding: 1.5rem;
 }
 
 /* Input styles */
 .input {
-  @apply w-full px-4 py-3 text-lg border-2 border-gray-200 rounded-xl;
-  @apply focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200;
-  @apply placeholder:text-gray-400;
+  /* gray-400 border is 3.4:1, so the box is visible (WCAG asks 3:1) */
+  @apply w-full px-4 py-3 text-lg bg-white text-gray-900 border-2 border-gray-400 rounded-xl;
+  @apply focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-200;
+  @apply placeholder:text-gray-500;
 }
 
 .senior-mode .input {
@@ -160,27 +163,27 @@ body {
 
 /* Status badge styles */
 .badge {
-  @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+  @apply inline-flex items-center px-2 py-0.5 rounded-md text-sm font-medium;
 }
 
 .senior-mode .badge {
-  @apply text-base px-4 py-2;
+  @apply text-base px-3 py-1;
 }
 
 .badge-pending {
-  @apply bg-blue-100 text-blue-800;
+  @apply bg-gray-100 text-gray-800;
 }
 
 .badge-completed {
-  @apply bg-green-100 text-green-800;
+  @apply bg-primary-50 text-primary-800;
 }
 
 .badge-missed {
-  @apply bg-red-100 text-red-800;
+  @apply bg-red-50 text-red-800;
 }
 
 .badge-snoozed {
-  @apply bg-yellow-100 text-yellow-800;
+  @apply bg-amber-50 text-amber-900;
 }
 
 /* High contrast focus indicators */
@@ -209,20 +212,17 @@ body {
   @apply text-lg;
 }
 
-/* Senior mode navigation - use direct selectors instead of Tailwind classes */
-.senior-mode nav span[class*="text-2xl"] {
-  font-size: 2rem !important;
-}
-
-.senior-mode nav span[class*="text-xs"] {
-  font-size: 1rem !important;
+/* Senior mode navigation: bigger icons (labels already grow with .text-sm) */
+.senior-mode nav[aria-label="Main"] svg {
+  width: 1.6rem;
+  height: 1.6rem;
 }
 
 /* Animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -231,7 +231,7 @@ body {
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.3s ease-out;
+  animation: fadeIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Loading spinner */
@@ -246,7 +246,7 @@ body {
 
 .modal-content {
   @apply fixed inset-x-4 top-1/2 -translate-y-1/2 z-50 max-w-md mx-auto;
-  @apply bg-white rounded-3xl shadow-2xl p-6;
+  @apply bg-white rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.06)] p-6;
   /* Tall modals (side effects form in senior mode) must still scroll on a phone */
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
@@ -304,27 +304,27 @@ body {
 
 /* Adherence indicators */
 .adherence-good {
-  @apply text-green-600;
+  @apply text-primary-700;
 }
 
 .adherence-warning {
-  @apply text-yellow-600;
+  @apply text-amber-700;
 }
 
 .adherence-danger {
-  @apply text-red-600;
+  @apply text-red-700;
 }
 
 .senior-mode .adherence-good,
 .senior-mode .adherence-warning,
 .senior-mode .adherence-danger {
-  @apply font-bold;
+  @apply font-semibold;
 }
 
 /* Side effect chips */
 .side-effect-chip {
-  @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm cursor-pointer transition-all;
-  @apply border-2 border-gray-200 hover:border-gray-300;
+  @apply inline-flex items-center gap-1 px-3 py-1 rounded-lg text-sm cursor-pointer transition-colors;
+  @apply border-2 border-gray-300 hover:border-gray-400;
 }
 
 .side-effect-chip.selected {

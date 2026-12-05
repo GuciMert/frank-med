@@ -4,10 +4,11 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import { useAuthStore } from '../../stores/auth';
 import { useSettingsStore } from '../../stores/settings';
+import { ChevronRight } from 'lucide-react';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import Toggle from '../../components/Toggle';
 import Modal from '../../components/Modal';
-import { getFrequencyDisplay, formatTime, getMedicationImage } from '../../lib/utils';
+import { getFrequencyDisplay, formatTime, formatDate, getMedicationImage } from '../../lib/utils';
 import { setupPushNotifications, pushSupported, isPushActiveOnThisDevice } from '../../lib/push-notifications';
 
 const PUSH_MESSAGES: Record<string, string> = {
@@ -142,7 +143,7 @@ export default function PatientProfilePage() {
 
   return (
     <div className="p-4">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">Me</h1>
+      <h1 className="text-2xl font-semibold text-gray-900 mb-6">Me</h1>
 
       {/* Reminders on this device */}
       {pushSupported() && (
@@ -163,7 +164,7 @@ export default function PatientProfilePage() {
       )}
 
       {/* Display settings */}
-      <div className="card mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+      <div className="card mb-6">
         <h2 className="text-lg font-semibold text-gray-900 mb-4">Make it easier to read</h2>
         <div className="space-y-4">
           <Toggle
@@ -183,18 +184,16 @@ export default function PatientProfilePage() {
       {/* Caregiver Consents Link */}
       <Link
         to="/consents"
-        className="card mb-6 block hover:shadow-md transition-shadow bg-gradient-to-r from-purple-50 to-pink-50 border-purple-200"
+        className="card mb-6 block hover:bg-gray-100 transition-colors"
       >
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-lg font-semibold text-gray-900">Who can see my medicines</h2>
-            <p className="text-sm text-gray-600 mt-1">
+            <p className="text-gray-600 mt-1">
               Choose what your family or carers can see
             </p>
           </div>
-          <svg className="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
+          <ChevronRight size={24} strokeWidth={1.75} className="text-gray-500 shrink-0" aria-hidden="true" />
         </div>
       </Link>
 
@@ -204,7 +203,7 @@ export default function PatientProfilePage() {
           <h2 className="text-lg font-semibold text-gray-900">My details</h2>
           <button
             onClick={openEditModal}
-            className="text-primary-600 hover:text-primary-700 font-medium text-sm"
+            className="text-primary-700 hover:text-primary-800 font-medium underline underline-offset-4 px-2 min-h-touch"
           >
             Edit
           </button>
@@ -227,7 +226,7 @@ export default function PatientProfilePage() {
           {patient?.dateOfBirth && (
             <div className="flex justify-between">
               <span className="text-gray-500">Born</span>
-              <span className="font-medium">{patient.dateOfBirth}</span>
+              <span className="font-medium">{formatDate(patient.dateOfBirth, 'd MMMM yyyy')}</span>
             </div>
           )}
         </div>
@@ -249,7 +248,7 @@ export default function PatientProfilePage() {
             {patient.healthConditions.map((condition: string, index: number) => (
               <span
                 key={index}
-                className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm"
+                className="bg-gray-100 text-gray-800 px-2 py-1 rounded-md"
               >
                 {condition}
               </span>
@@ -271,7 +270,7 @@ export default function PatientProfilePage() {
         ) : (
           <div className="space-y-4">
             {prescriptions?.map((rx: any) => (
-              <div key={rx.id} className="border border-gray-100 rounded-xl p-4">
+              <div key={rx.id} className="border border-gray-200 rounded-xl p-4">
                 <div className="flex items-start gap-3">
                   {/* Medication Image */}
                   <img
@@ -281,20 +280,17 @@ export default function PatientProfilePage() {
                   />
 
                   <div className="flex-1">
-                    <div className="flex items-start justify-between mb-2">
-                      <div>
-                        <h3 className="font-semibold text-gray-900">
-                          {rx.medicationName} {rx.medicationStrength}
-                        </h3>
-                        <p className="text-gray-600">{rx.dosage}</p>
-                      </div>
-                      <span className="text-sm text-gray-500">
-                        {getFrequencyDisplay(rx.frequency)}
-                      </span>
+                    <div className="mb-2">
+                      <h3 className="font-semibold text-gray-900">
+                        {rx.medicationName} <span className="font-normal text-gray-600">{rx.medicationStrength}</span>
+                      </h3>
+                      <p className="text-gray-700">
+                        {rx.dosage} · {getFrequencyDisplay(rx.frequency).toLowerCase()}
+                      </p>
                     </div>
 
                     {rx.instructions && (
-                      <p className="text-sm text-gray-500 mb-2">
+                      <p className="text-gray-600 mb-2">
                         {rx.instructions}
                       </p>
                     )}
@@ -304,7 +300,7 @@ export default function PatientProfilePage() {
                         {rx.schedules.map((schedule: any) => (
                           <span
                             key={schedule.id}
-                            className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-sm"
+                            className="bg-gray-100 text-gray-800 px-2 py-1 rounded-md text-sm"
                           >
                             {formatTime(schedule.time)}
                           </span>
@@ -329,7 +325,7 @@ export default function PatientProfilePage() {
           >
             Call my emergency contact
           </a>
-          <p className="text-gray-500 text-sm text-center mt-2">{patient.emergencyContactPhone}</p>
+          <p className="text-gray-600 text-center mt-2">{patient.emergencyContactPhone}</p>
         </div>
       )}
 

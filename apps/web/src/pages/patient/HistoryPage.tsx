@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import { useAuthStore } from '../../stores/auth';
 import { formatDate, formatTime, getStatusText, classNames } from '../../lib/utils';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import {
   format,
@@ -23,7 +24,7 @@ export default function PatientHistoryPage() {
   const today = new Date();
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState(format(today, 'yyyy-MM-dd'));
-  const [viewMode, setViewMode] = useState<'week' | 'month'>('month');
+  const [viewMode, setViewMode] = useState<'week' | 'month'>('week');
 
   // Get weekly report
   const { data: weeklyData, isLoading } = useQuery({
@@ -96,23 +97,25 @@ export default function PatientHistoryPage() {
 
   return (
     <div className="p-4">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">{viewMode === 'week' ? 'My week' : 'My month'}</h1>
-        <div className="flex gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <h1 className="text-2xl font-semibold text-gray-900">{viewMode === 'week' ? 'My week' : 'My month'}</h1>
+        <div className="inline-flex gap-1 p-1 rounded-lg border border-gray-300 bg-white">
           <button
             onClick={() => setViewMode('week')}
+            aria-pressed={viewMode === 'week'}
             className={classNames(
-              'px-4 min-h-touch rounded-lg text-base font-medium transition-colors',
-              viewMode === 'week' ? 'bg-primary-100 text-primary-700' : 'text-gray-600 hover:bg-gray-100'
+              'px-4 min-h-[44px] rounded-md text-base font-medium transition-colors',
+              viewMode === 'week' ? 'bg-primary-50 text-primary-800' : 'text-gray-700 hover:bg-gray-100'
             )}
           >
             Week
           </button>
           <button
             onClick={() => setViewMode('month')}
+            aria-pressed={viewMode === 'month'}
             className={classNames(
-              'px-4 min-h-touch rounded-lg text-base font-medium transition-colors',
-              viewMode === 'month' ? 'bg-primary-100 text-primary-700' : 'text-gray-600 hover:bg-gray-100'
+              'px-4 min-h-[44px] rounded-md text-base font-medium transition-colors',
+              viewMode === 'month' ? 'bg-primary-50 text-primary-800' : 'text-gray-700 hover:bg-gray-100'
             )}
           >
             Month
@@ -124,7 +127,7 @@ export default function PatientHistoryPage() {
       {weeklyData && (
         <div className="card mb-6">
           <h2 className="text-lg font-semibold text-gray-900 mb-2">This week so far</h2>
-          <p className="text-2xl font-bold text-gray-900">
+          <p className="text-2xl font-semibold text-gray-900">
             You took {weeklyData.taken + weeklyData.takenLate} of {weeklyData.total - (weeklyData.pending ?? 0)} doses
           </p>
           <p className="text-gray-600 mt-1">
@@ -148,9 +151,7 @@ export default function PatientHistoryPage() {
                 className="p-3 rounded-lg hover:bg-gray-100"
                 aria-label="Previous month"
               >
-                <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
+                <ChevronLeft size={24} strokeWidth={1.75} className="text-gray-700" aria-hidden="true" />
               </button>
               <div className="text-center">
                 <h2 className="text-lg font-semibold text-gray-900">
@@ -159,7 +160,7 @@ export default function PatientHistoryPage() {
                 {!isSameMonth(currentMonth, today) && (
                   <button
                     onClick={goToToday}
-                    className="text-sm text-primary-600 hover:text-primary-700"
+                    className="text-sm text-primary-700 hover:text-primary-800 underline"
                   >
                     Back to today
                   </button>
@@ -171,23 +172,21 @@ export default function PatientHistoryPage() {
                 disabled={isSameMonth(currentMonth, today)}
                 aria-label="Next month"
               >
-                <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
+                <ChevronRight size={24} strokeWidth={1.75} className="text-gray-700" aria-hidden="true" />
               </button>
             </div>
 
             {/* Day Headers */}
             <div className="grid grid-cols-7 gap-1 mb-2">
               {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((dayName) => (
-                <div key={dayName} className="text-center text-xs text-gray-500 py-1">
+                <div key={dayName} className="text-center text-sm text-gray-600 py-1">
                   {dayName}
                 </div>
               ))}
             </div>
 
             {/* Calendar Grid */}
-            <div className="grid grid-cols-7 gap-1">
+            <div className="grid grid-cols-7 gap-1.5">
               {calendarDays.map((day, index) => {
                 const dateStr = format(day, 'yyyy-MM-dd');
                 const adherence = getDayAdherence(dateStr);
@@ -203,56 +202,38 @@ export default function PatientHistoryPage() {
                     onClick={() => handleDayClick(day)}
                     disabled={isFuture || !isCurrentMonth}
                     className={classNames(
-                      'flex flex-col items-center py-2 rounded-lg transition-all min-h-[60px]',
-                      isSelected && 'bg-primary-100 ring-2 ring-primary-500',
-                      !isSelected && !isFuture && isCurrentMonth && 'hover:bg-gray-100',
+                      'flex items-center justify-center min-h-[52px] rounded-xl border-2 transition-colors',
+                      compartmentStyle(!isFuture && isCurrentMonth ? rate : null),
+                      isSelected && 'ring-2 ring-gray-900 ring-offset-2',
                       !isCurrentMonth && 'opacity-30',
-                      isFuture && isCurrentMonth && 'opacity-50',
-                      isToday && !isSelected && 'bg-blue-50'
+                      isFuture && isCurrentMonth && 'opacity-50'
                     )}
                   >
                     <span className={classNames(
-                      'text-sm font-medium',
-                      isToday ? 'text-primary-600' : isCurrentMonth ? 'text-gray-900' : 'text-gray-400'
+                      'text-sm',
+                      isToday ? 'font-semibold underline underline-offset-4' : 'font-medium',
+                      isCurrentMonth ? 'text-gray-900' : 'text-gray-500'
                     )}>
                       {format(day, 'd')}
                     </span>
-                    {!isFuture && isCurrentMonth && rate !== null && (
-                      <div
-                        className={classNames(
-                          'w-6 h-1.5 rounded-full mt-1',
-                          rate >= 80 && 'bg-green-500',
-                          rate >= 50 && rate < 80 && 'bg-yellow-500',
-                          rate < 50 && 'bg-red-500'
-                        )}
-                      />
-                    )}
                   </button>
                 );
               })}
-            </div>
-
-            {/* Legend */}
-            <div className="flex justify-center gap-4 mt-4 text-xs text-gray-500">
-              <div className="flex items-center gap-1">
-                <div className="w-3 h-1.5 rounded-full bg-green-500" />
-                <span>Most taken</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <div className="w-3 h-1.5 rounded-full bg-yellow-500" />
-                <span>Some missed</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <div className="w-3 h-1.5 rounded-full bg-red-500" />
-                <span>Many missed</span>
-              </div>
             </div>
           </>
         ) : (
           /* Week View */
           <>
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">This week</h2>
-            <div className="grid grid-cols-7 gap-1">
+            <h2 className="text-lg font-semibold text-gray-900 mb-4">
+              {format(startOfWeek(today, { weekStartsOn: 1 }), 'd MMM')} – {format(endOfWeek(today, { weekStartsOn: 1 }), 'd MMM')}
+            </h2>
+            {/* Day names above, so they never squeeze into the compartments */}
+            <div className="grid grid-cols-7 gap-1.5 mb-2">
+              {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((dayName) => (
+                <div key={dayName} className="text-center text-sm text-gray-600">{dayName}</div>
+              ))}
+            </div>
+            <div className="grid grid-cols-7 gap-1.5">
               {Array.from({ length: 7 }, (_, i) => {
                 const weekStart = startOfWeek(today, { weekStartsOn: 1 });
                 const day = addDays(weekStart, i);
@@ -268,43 +249,48 @@ export default function PatientHistoryPage() {
                     key={dateStr}
                     onClick={() => !isFuture && setSelectedDate(dateStr)}
                     disabled={isFuture}
+                    aria-label={format(day, 'EEEE d MMMM')}
                     className={classNames(
-                      'flex flex-col items-center py-2 rounded-lg transition-all',
-                      isSelected && 'bg-primary-100 ring-2 ring-primary-500',
-                      !isSelected && !isFuture && 'hover:bg-gray-100',
-                      isFuture && 'opacity-50',
-                      isToday && !isSelected && 'bg-blue-50'
+                      'flex items-center justify-center min-h-[52px] rounded-xl border-2 transition-colors',
+                      compartmentStyle(isFuture ? null : rate),
+                      isSelected && 'ring-2 ring-gray-900 ring-offset-2',
+                      isFuture && 'opacity-50'
                     )}
                   >
-                    <span className="text-xs text-gray-500">{format(day, 'EEE')}</span>
                     <span className={classNames(
-                      'text-lg font-semibold',
-                      isToday ? 'text-primary-600' : 'text-gray-900'
+                      'text-lg text-gray-900',
+                      isToday ? 'font-semibold underline underline-offset-4' : 'font-medium'
                     )}>
                       {format(day, 'd')}
                     </span>
-                    {!isFuture && rate !== null && (
-                      <div
-                        className={classNames(
-                          'w-6 h-1 rounded-full mt-1',
-                          rate >= 80 && 'bg-green-500',
-                          rate >= 50 && rate < 80 && 'bg-yellow-500',
-                          rate < 50 && 'bg-red-500'
-                        )}
-                      />
-                    )}
                   </button>
                 );
               })}
             </div>
           </>
         )}
+
+        {/* Legend */}
+        <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 mt-4 text-sm text-gray-700">
+          <div className="flex items-center gap-2">
+            <div className={classNames('w-4 h-4 rounded border-2', compartmentStyle(100))} />
+            <span>Most taken</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className={classNames('w-4 h-4 rounded border-2', compartmentStyle(60))} />
+            <span>Some missed</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className={classNames('w-4 h-4 rounded border-2', compartmentStyle(0))} />
+            <span>Many missed</span>
+          </div>
+        </div>
       </div>
 
       {/* Daily Details */}
       <div className="card">
         <h2 className="text-lg font-semibold text-gray-900 mb-4">
-          {formatDate(selectedDate, 'EEEE, MMMM d, yyyy')}
+          {formatDate(selectedDate, 'EEEE d MMMM yyyy')}
         </h2>
 
         {dailyLoading ? (
@@ -320,14 +306,7 @@ export default function PatientHistoryPage() {
             {dailyData?.events?.map((event: any) => (
               <div
                 key={event.id}
-                className={classNames(
-                  'flex items-center justify-between p-3 rounded-xl',
-                  event.adherenceStatus === 'taken' && 'bg-green-50',
-                  event.adherenceStatus === 'taken_late' && 'bg-yellow-50',
-                  event.adherenceStatus === 'missed' && 'bg-red-50',
-                  event.adherenceStatus === 'skipped' && 'bg-gray-50',
-                  !event.adherenceStatus && 'bg-gray-50'
-                )}
+                className="flex items-center justify-between gap-3 p-3 rounded-xl border border-gray-200"
               >
                 <div>
                   <p className="font-medium text-gray-900">
@@ -355,11 +334,19 @@ export default function PatientHistoryPage() {
         )}
 
         {dailyData && dailyData.total > 0 && dailyData.total - dailyData.pending > 0 && (
-          <div className="mt-4 pt-4 border-t border-gray-100 text-gray-700">
+          <div className="mt-4 pt-4 border-t border-gray-200 text-gray-700">
             Taken {dailyData.taken + dailyData.takenLate} of {dailyData.total - dailyData.pending} that were due
           </div>
         )}
       </div>
     </div>
   );
+}
+
+// A calendar day drawn like a pill-box compartment: filled when most doses were taken
+function compartmentStyle(rate: number | null) {
+  if (rate === null) return 'bg-white border-gray-200 hover:bg-gray-100';
+  if (rate >= 80) return 'bg-primary-50 border-primary-600';
+  if (rate >= 50) return 'bg-white border-amber-600';
+  return 'bg-white border-red-700';
 }

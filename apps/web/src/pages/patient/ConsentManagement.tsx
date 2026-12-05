@@ -4,6 +4,7 @@ import { api } from '../../lib/api';
 import { useAuthStore } from '../../stores/auth';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import Toggle from '../../components/Toggle';
+import { Check } from 'lucide-react';
 import Modal from '../../components/Modal';
 import { classNames } from '../../lib/utils';
 
@@ -111,7 +112,7 @@ export default function ConsentManagement() {
 
   return (
     <div className="p-4">
-      <h1 className="text-2xl font-bold text-gray-900 mb-2">Who can see my medicines</h1>
+      <h1 className="text-2xl font-semibold text-gray-900 mb-2">Who can see my medicines</h1>
       <p className="text-gray-600 mb-6">
         You decide what your family or carers can see. You can change this at any time.
       </p>
@@ -133,58 +134,50 @@ export default function ConsentManagement() {
               <div key={caregiver.caregiverId} className="card">
                 <div className="flex items-start justify-between mb-4">
                   <div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                       <h3 className="text-lg font-semibold text-gray-900">
                         {caregiver.fullName}
                       </h3>
                       {caregiver.isPrimary && (
-                        <span className="bg-primary-100 text-primary-700 px-2 py-0.5 rounded text-xs font-medium">
-                          Main contact
-                        </span>
+                        <span className="badge bg-gray-100 text-gray-800 whitespace-nowrap">Main contact</span>
                       )}
                     </div>
-                    <p className="text-gray-500 text-sm">{caregiver.email}</p>
+                    <p className="text-gray-600 break-all">{caregiver.email}</p>
                     {caregiver.relationship && (
-                      <p className="text-gray-600 text-sm mt-1">
+                      <p className="text-gray-600 mt-1">
                         Your {caregiver.relationship}
                       </p>
                     )}
                   </div>
                   <button
                     onClick={() => openEditModal(caregiver)}
-                    className="text-primary-600 hover:text-primary-700 font-medium text-sm"
+                    className="text-primary-700 hover:text-primary-800 font-medium underline underline-offset-4 px-2 min-h-touch shrink-0"
                   >
                     Change
                   </button>
                 </div>
 
                 {/* Consent summary */}
-                <div className="bg-gray-50 rounded-lg p-3">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm text-gray-600">Can see</span>
-                    <span className={classNames(
-                      'text-sm font-medium',
-                      grantedCount === totalCount ? 'text-green-600' :
-                      grantedCount === 0 ? 'text-red-600' : 'text-yellow-600'
-                    )}>
-                      {grantedCount === totalCount ? 'Everything' : grantedCount === 0 ? 'Nothing' : `${grantedCount} of ${totalCount} things`}
+                <div className="bg-gray-100 rounded-xl p-3">
+                  <p className="text-gray-700 mb-2">
+                    Can see{' '}
+                    <span className="font-medium text-gray-900">
+                      {grantedCount === totalCount ? 'everything' : grantedCount === 0 ? 'nothing' : `${grantedCount} of ${totalCount} things`}
                     </span>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {caregiver.consents.map(consent => (
-                      <span
-                        key={consent.id}
-                        className={classNames(
-                          'text-xs px-2 py-1 rounded',
-                          consent.granted
-                            ? 'bg-green-100 text-green-700'
-                            : 'bg-gray-200 text-gray-500'
-                        )}
-                      >
+                  </p>
+                  <ul className="space-y-1">
+                    {caregiver.consents.filter((c) => c.granted).map((consent) => (
+                      <li key={consent.id} className="flex items-center gap-2 text-gray-900">
+                        <Check size={20} strokeWidth={1.75} className="text-primary-700 shrink-0" aria-hidden="true" />
                         {consent.label}
-                      </span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
+                  {grantedCount < totalCount && (
+                    <p className="text-gray-600 mt-2">
+                      Not shared: {caregiver.consents.filter((c) => !c.granted).map((c) => c.label).join(', ')}
+                    </p>
+                  )}
                 </div>
               </div>
             );
@@ -212,13 +205,13 @@ export default function ConsentManagement() {
             <div className="flex gap-2">
               <button
                 onClick={grantAllConsents}
-                className="btn btn-secondary text-xs flex-1"
+                className="btn btn-secondary text-base flex-1"
               >
                 Share everything
               </button>
               <button
                 onClick={revokeAllConsents}
-                className="btn btn-secondary text-xs flex-1"
+                className="btn btn-secondary text-base flex-1"
               >
                 Share nothing
               </button>
@@ -232,7 +225,7 @@ export default function ConsentManagement() {
                   className={classNames(
                     'p-3 rounded-lg border-2 transition-colors',
                     pendingConsents[consent.id]
-                      ? 'border-green-200 bg-green-50'
+                      ? 'border-primary-200 bg-primary-50'
                       : 'border-gray-200 bg-gray-50'
                   )}
                 >
